@@ -1,0 +1,41 @@
+{
+  "name": "@postcli/cli",
+  "version": "0.1.0",
+  "description": "PostCLI - Publishing skills for AI agents",
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/postcli/cli.git"
+  },
+  "homepage": "https://github.com/postcli/cli",
+  "bugs": "https://github.com/postcli/cli/issues",
+  "keywords": ["cli", "mcp", "publishing", "ai", "agents", "substack", "medium"],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "postcli": "./dist/cli.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/cli.ts",
+    "test": "node --import tsx --test test/**/*.test.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "commander": "^13.1.0",
+    "chalk": "^5.4.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  }
+}
